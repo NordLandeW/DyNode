@@ -66,7 +66,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Test runtime selection
+      - name: Test CI helpers
         run: python -B -m unittest discover -s .github/scripts -p "test_*.py"
 
       - name: Resolve GameMaker runtime
