@@ -61,19 +61,28 @@ jobs:
           Write-Output "YYP file found at: $yyp"
           "yyp-path=$yyp" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - name: Setup Igor
-        uses: bscotch/igor-setup@main
-        id: igor
-        with:
-          target-yyp: ${{ steps.find_yyp.outputs.yyp-path }}
-          runtime-version: "2026.1.0.28"
-          access-key: ${{ secrets.ACCESS_KEY }}
-          cache: true
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+
+      - name: Test runtime selection
+        run: python -B -m unittest discover -s .github/scripts -p "test_*.py"
+
+      - name: Resolve GameMaker runtime
+        id: runtime
+        env:
+          YYP_PATH: ${{ steps.find_yyp.outputs.yyp-path }}
+        run: python .github/scripts/runtime.py "$env:YYP_PATH"
+
+      - name: Setup Igor
+        uses: bscotch/igor-setup@main
+        id: igor
+        with:
+          runtime-version: ${{ steps.runtime.outputs.runtime-version }}
+          access-key: ${{ secrets.ACCESS_KEY }}
+          cache: true
+
       - name: Install post-build dependencies
         run: |
           python -m pip install --upgrade pip
