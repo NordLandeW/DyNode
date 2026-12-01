@@ -161,3 +161,20 @@ jobs:
           SENTRY_PROJECT: dynode
         run: |
           sentry-cli debug-files upload --wait --include-sources ./out/build/x64-release
+
+  deploy:
+    name: Deploy Tagged Build
+    needs: build-windows
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    permissions:
+      contents: write
+      actions: read
+    uses: $/.github/workflows/update.yml
+    with:
+      from-build: true
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+      S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
+      S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
