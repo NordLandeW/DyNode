@@ -46,7 +46,9 @@ function _update_score(_scr, _hit = true, _force = false) {
 
 function reset() {
     alpha = 0;
+    animTargetAlpha = 0;
     scaleMul = 1.0;
+    expandTimer = expandTimeLimit + 1;
 }
 
 lastDynamiteValue = -1;

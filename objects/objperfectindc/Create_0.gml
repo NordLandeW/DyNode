@@ -40,5 +40,7 @@ function _hitit() {
 
 function reset() {
     alpha = 0.0;
+    bloomAlpha = 0.0;
     scaleMul = 1.0;
+    animState = 0;
 }

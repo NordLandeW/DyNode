@@ -1228,10 +1228,18 @@ function playview_start_replay(callback_func = undefined) {
 				callback_func();
 		}
 
-    	editor_set_editmode(5);
-    	nowTime = -PLAYBACK_EMPTY_TIME;
-    	animTargetTime = -PLAYBACK_EMPTY_TIME;
-    	reset_scoreboard();
+		editor_set_editmode(5);
+		nowTime = -PLAYBACK_EMPTY_TIME;
+		animTargetTime = -PLAYBACK_EMPTY_TIME;
+		// The Step event updates the counters again after this replay request.
+		chartNotesArrayAt = dyc_get_note_index_upperbound(nowTime);
+		nowCombo = chartNotesArrayAt;
+		reset_scoreboard();
+
+		sideLastHitTime = [-1, -1];
+		sideHinterState = [-1, -1];
+		sideHinterTimer = [0, 0];
+		sideHinterCheckTimer = 0;
 	}
 }
 
